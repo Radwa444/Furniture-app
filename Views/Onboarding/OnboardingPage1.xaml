@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Furniture_app.Views.Onboarding.OnboardingPage1"
+             Title="OnboardingPage1">
+   <Grid>
+      <Grid.RowDefinitions>
+         <RowDefinition Height="*" />
+         <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+     
+         <Image Source="onboarding1.png" Grid.Row="0" Aspect="Fill"  />
+        <VerticalStackLayout Grid.Row="1" HorizontalOptions="Fill"   >
+           
+            <Label 
+                Text="Perfect Dream House for you"
+                Style="{StaticResource titleOnboardPage}"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Padding="0,32,0,0"/>
+            <Label 
+                Text="Lorem ipsum dolor sit amet consectetur. Sagittis netus dui massa quam at ultricies rhoncus. "
+                Style="{StaticResource desOnboardPage}"
+                HorizontalTextAlignment="Center"
+                  Padding="0,16,0,0" />
+            
+            
+            
+
+        </VerticalStackLayout>
+        <Frame Grid.Row="3" Style="{StaticResource frameButtom}"  HorizontalOptions="End" VerticalOptions="End" Margin="0,0,16,16" >
+            <ImageButton
+              Source="shape.png"
+              Style="{StaticResource NextButton}"
+                Clicked="OnImageButtonClicked"
+             />
+        </Frame>
+
+
+    </Grid>
+</ContentPage>

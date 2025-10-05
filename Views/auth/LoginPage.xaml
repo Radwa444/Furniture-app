@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Furniture_app.Views.auth.LoginPage"
+            
+            >
+     <ContentPage.Resources>
+     <Style x:Key="LoginFrame" TargetType="Frame">
+            <Setter Property="CornerRadius" Value="35"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="BorderColor" Value="LightGray"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="HasShadow" Value="False"/>
+            <Setter Property="HeightRequest" Value="44"/>
+        </Style>
+     <Style x:Key="TitleLabelHasLogin" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontFamily" Value="MontserratSemiBold"/>
+            <Setter Property="Padding" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="EntryHasLogin" TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="MontserratSemiBold"/>
+         
+        </Style>
+        <Style x:Key="SmallLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="MontserratSemiBold"/>
+
+        </Style>
+ </ContentPage.Resources>
+    <VerticalStackLayout Padding="16,0,16,0">
+       
+
+      
+            <Label 
+            Text="Sign In"
+            Padding="0,60,0,24"
+            FontSize="24"
+            FontFamily="MontserratMedium"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Label Text="Email"
+              Style="{StaticResource TitleLabelHasLogin}"/>
+        <Frame 
+            Style="{StaticResource LoginFrame}"
+            Margin="0,0,0,24"
+               >
+            <Grid  ColumnDefinitions="Auto,*">
+                <Label Grid.Column="0"
+               Text="&#xf0e0;" 
+                FontFamily="FontAwesomeSolid"
+               FontSize="16"
+               TextColor="Gray"
+               VerticalOptions="Center"
+               Margin="0,0,8,0" />
+                <Entry Grid.Column="1"
+                       Placeholder="Enter your email"
+                       Text="{Binding Email}"
+                     Style="{StaticResource EntryHasLogin}"
+                />
+            </Grid>
+        </Frame>
+        <Label Text="Password"
+       Style="{StaticResource TitleLabelHasLogin}"/>
+        <Frame Style="{StaticResource LoginFrame}" 
+               Margin="0,0,0,8">
+
+            <Grid ColumnDefinitions="Auto,*"  >
+                <Label 
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="&#xf023;" 
+                    FontFamily="FontAwesomeSolid"
+                    FontSize="16"
+                    TextColor="Gray" 
+                       Margin="0,0,8,0"/>
+                <Entry Grid.Column="1"
+                       Placeholder="........"
+                          Text="{Binding Password}"
+                    IsPassword="True"
+                    Style="{StaticResource EntryHasLogin}"/>
+            </Grid>
+ 
+        </Frame>
+        <Label
+            Text="Forgot Password?"
+            HorizontalOptions="End"
+            FontFamily="MontserratSemiBold"
+            FontSize="12"
+            Margin="0,0,0,24"
+            
+            />
+        <Button
+            Text="Sign In"
+             Command="{Binding SignInClickCommand}"
+           />
+        <Grid ColumnDefinitions="*,auto,*" Margin="0,24" >
+            <Border Grid.Column="0"
+                Stroke="LightGray"
+                    StrokeShape="Rectangle"
+                    HeightRequest="1"
+                    Margin="0,0,16,0"
+                      
+                    />
+            <Label Grid.Column="1"
+                Text="Or sign in with"
+                  Style="{StaticResource SmallLabel}"
+                   TextColor="LightGray"/>
+            <Border Grid.Column="2"
+                    Stroke="LightGray"
+                    StrokeShape="Rectangle"
+                    HeightRequest="1"
+                     Margin="16,0,0,0"/>
+
+
+        </Grid>
+        <HorizontalStackLayout HorizontalOptions="Center">
+            <Frame  Margin="0,0,8,0" Style="{StaticResource frameButtom } "
+                >
+                <ImageButton
+                    WidthRequest="24"
+                    HeightRequest="24"
+                    Source="facbook.png"/>
+            </Frame>
+            <Frame  Style="{StaticResource frameButtom }"
+                    >
+                <ImageButton WidthRequest="24"
+                             HeightRequest="24"
+                    Source="google.png"/>
+                
+
+            </Frame>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout HorizontalOptions="Center" Margin="0,24,0,0">
+            <Label Text="First time here?" Style="{StaticResource SmallLabel}" TextColor="Black" Margin="0,0,8,0"/>
+            <Label Text="Sign Up" Style="{StaticResource SmallLabel}" TextColor="{AppThemeBinding Default={StaticResource Primary}}"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

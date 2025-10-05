@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Furniture_app.Views.nav.HomePage"
+             xmlns:converters="clr-namespace:Furniture_app.Utilities.NewFolder"
+             Title="HomePage">
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="samllLabel">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="MontserratSemiBold"/>
+        </Style>
+        
+    </ContentPage.Resources>
+    <ScrollView>
+        
+        <VerticalStackLayout Margin="16,24,16,0">
+            <ActivityIndicator IsVisible="{Binding IsLoading}"
+                   IsRunning="{Binding IsLoading}"
+                   Color="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+
+            <Grid Margin="0,0,0,16" HorizontalOptions="Fill" VerticalOptions="Center">
+               
+                <HorizontalStackLayout Grid.Column="0" HorizontalOptions="Start">
+                    <Label Text="&#xf3c5;" 
+                   Style="{StaticResource Icons}"
+                   TextColor="{AppThemeBinding Default={StaticResource Primary}}"
+                   Margin="0,0,8,0"/>
+                    <Label Text="New York, USA" 
+                   Style="{StaticResource samllLabel}"   
+                   Margin="0,0,8,0" />
+                    <Label Text="&#xf107;" 
+                   Style="{StaticResource Icons}"
+                   TextColor="Black"/>
+                </HorizontalStackLayout>
+
+               
+                <Label Grid.Column="1" 
+               Text="&#xf0f3;"
+               Style="{StaticResource Icons}"
+               TextColor="{AppThemeBinding Default={StaticResource Primary}}"
+               HorizontalOptions="End"/>
+            </Grid>
+            <Frame BorderColor="LightGray" CornerRadius="35" Padding="15,0"  MaximumHeightRequest="44">
+                <Grid ColumnDefinitions="Auto,Auto,*" >
+                    <Label Grid.Column="0" 
+                           Text="&#xf002;" 
+                           HorizontalOptions="Center"
+                     Style="{StaticResource Icons}"
+                   TextColor="Black"
+                           VerticalOptions="Center"
+                           Margin="0,0,8,0"
+                 />
+                    <Entry Grid.Column="1" Placeholder="Search" 
+                           FontFamily="MontserratSemiBold"
+                           FontSize="12"
+                            VerticalOptions="Center"
+                           
+                          />
+                    <Label Grid.Column="2" Text="&#xf0b0;" Style="{StaticResource Icons}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="End"/>
+                </Grid>
+            </Frame>
+            <Grid RowDefinitions="*">
+                <Frame  BorderColor="Transparent" CornerRadius="8"
+                        Margin="0,16"
+                        Padding="0,0"
+                       HeightRequest="200">
+                    <Image Source="onboarding1.png" Aspect="AspectFill"/>
+                </Frame>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+                <Label  Grid.Column="0"
+                    Text="Categories" FontSize="16"  />
+                <ImageButton Grid.Column="1"
+                       Source="icon_goto.png"
+                             HeightRequest="10"
+                             WidthRequest="8"
+                             Command="{Binding GoToCategoryCommand}"
+                    VerticalOptions="Center" HorizontalOptions="End"/>
+
+            </Grid>
+            <CollectionView ItemsSource="{Binding Categories}" 
+                           
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedCategory}"
+                            
+                            Margin="0,16">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+
+
+                        <Grid RowDefinitions="Auto,Auto"  x:Name="OuterFrame" Margin="0,0,12,0" >
+                                <Frame Grid.Row="0" Style="{StaticResource frameButtom}" Padding="0,0">
+                                    <Image Source="{Binding Image}" Aspect="AspectFill" />
+                                </Frame>
+                                <Label Grid.Row="1" Text="{Binding Name}" Style="{StaticResource samllLabel}" x:Name="CategoryLabel" HorizontalOptions="Center"/>
+
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter TargetName="OuterFrame" Property="BackgroundColor" Value="Transparent"/>
+                                            
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter TargetName="OuterFrame" Property="BackgroundColor" Value="WhiteSmoke"/>
+                                            
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No categories available" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+            <Grid ColumnDefinitions="Auto,*">
+                <Label  Grid.Column="0"
+        Text="Best seller" FontSize="16"  />
+                <Label Grid.Column="1"
+        Text="&#xf105;" Style="{StaticResource Icons}" TextColor="Black" VerticalOptions="Center" HorizontalOptions="End"/>
+
+            </Grid>
+            <CollectionView ItemsSource="{Binding Products}"
+                            
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectProduct}"
+                            >
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout  Orientation="Vertical" Span="2"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame  BackgroundColor="Transparent" Margin="0,0,16,8" >
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+                                <Frame Grid.Row="0" BackgroundColor="Transparent"
+                                       BorderColor="Transparent" CornerRadius="8" Padding="0,0" WidthRequest="80" HeightRequest="80" >
+                                    <Image  Source="{Binding Images[0]}" Aspect="Fill" />
+
+                                </Frame>
+                                
+                                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,8">
+                                    <Label Grid.Column="0" Text="{Binding ShortTitle}" TextColor="Black" FontSize="16" />
+                                    <Label Grid.Column="1" Text="&#xf005;" Style="{StaticResource Icons}" TextColor="Gold" HorizontalOptions="End"
+                                           Margin="0,0,8,0"/>
+                                    <Label Grid.Column="2" Text="3.0"  TextColor="Black" FontSize="16"/>
+                                </Grid>
+                                <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto" Margin="0,0,0,8">
+                                    <Label Grid.Column="0" Text="$" TextColor="Black" FontSize="16"/>
+                                    <Label Grid.Column="1" Text="{Binding Price}" TextColor="Black" FontSize="16"/>
+                                </Grid>
+                                <Button Grid.Row="3" Text="Add to Cart" HeightRequest="32"  
+                                        FontSize="10"
+                                        FontFamily="MontserratSemiBold"
+                                        />
+                            </Grid>
+                                  
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

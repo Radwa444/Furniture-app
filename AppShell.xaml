@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Furniture_app.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Furniture_app"
+    xmlns:onboarding="clr-namespace:Furniture_app.Views.Onboarding"
+    xmlns:auth="clr-namespace:Furniture_app.Views.auth"
+     xmlns:nav="clr-namespace:Furniture_app.Views.nav"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Furniture_app">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Route="onboarding1"
+        ContentTemplate="{DataTemplate onboarding:OnboardingPage1}"
+        Shell.NavBarIsVisible="false"
+        />
+
+    <ShellContent Route="onboarding2" 
+                  ContentTemplate="{DataTemplate onboarding:OnboardingPage2}" 
+                 Shell.NavBarIsVisible="False"
+                  Shell.TabBarIsVisible="False"
+                />
+
+    <ShellContent Route="onboarding3" 
+                  ContentTemplate="{DataTemplate onboarding:OnboardingPage3}" 
+                  Shell.NavBarIsVisible="false" />
+
+    
+    <ShellContent Route="login" 
+                  ContentTemplate="{DataTemplate auth:LoginPage}"
+                  Shell.NavBarIsVisible="False"/>
+    <ShellContent Route="home" 
+                  ContentTemplate="{DataTemplate nav:HomePage }"
+                  Shell.NavBarIsVisible="False"/>
+    <ShellContent  Route="category"
+                   ContentTemplate="{DataTemplate nav:CategoriesPage}"
+                   Shell.NavBarIsVisible="False"/>
+</Shell>
